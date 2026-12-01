@@ -1,6 +1,6 @@
 # node:26-alpine
-# Image generated on 2026-11-05
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS fe-builder
+# Image generated on 2026-12-01
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS fe-builder
 
 WORKDIR /app/pkg/web
 COPY pkg/web ./
@@ -15,8 +15,8 @@ RUN npm install && \
     npm run build
 
 # golang:1.27-alpine
-# Image generated on 2026-11-05
-FROM golang:1.27-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 AS builder
+# Image generated on 2026-11-10
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
 
 WORKDIR /app
 COPY . ./
@@ -26,7 +26,7 @@ COPY --from=fe-builder /app/pkg/web/build /app/pkg/web/build
 RUN CGO_ENABLED=0 go build -o /bin/quickpizza ./cmd
 
 # gcr.io/distroless/static-debian13
-FROM gcr.io/distroless/static-debian13@sha256:448810357cc8e67b7208988abdba0f5ec3d3aebee0a5b13eb624979792cffc0f
+FROM gcr.io/distroless/static-debian13@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
 
 COPY --from=builder /bin/quickpizza /bin
 EXPOSE 3333 3334 3335
