@@ -1097,6 +1097,8 @@ func (s *Server) AddCatalogHandler(db *database.Catalog) {
 
 			if user == nil {
 				// User does not exist, or password auth failed.
+				// Keep an audit trail of refused attempts to help spot brute-force activity.
+				s.log.WarnContext(r.Context(), "Refused login attempt", "attempt", data, "remote_addr", r.RemoteAddr)
 				s.writeJSONErrorResponse(w, r, authError, http.StatusUnauthorized)
 				return
 			}
