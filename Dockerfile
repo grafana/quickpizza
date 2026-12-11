@@ -1,6 +1,6 @@
 # node:26-alpine
-# Image generated on 2026-12-01
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS fe-builder
+# Image generated on 2026-12-09
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS fe-builder
 
 WORKDIR /app/pkg/web
 COPY pkg/web ./
@@ -15,8 +15,8 @@ RUN npm install && \
     npm run build
 
 # golang:1.27-alpine
-# Image generated on 2026-11-10
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+# Image generated on 2026-12-08
+FROM golang:1.27-alpine@sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d AS builder
 
 WORKDIR /app
 COPY . ./
